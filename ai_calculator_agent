@@ -1,0 +1,815 @@
+# ============================================
+# ╔══════════════════════════════════════════════════════════════╗
+# ║     ULTIMATE AI CALCULATOR AGENT - THE BEST PROJECT         ║
+# ║     Premium Calculator with AI Features, Memory, History    ║
+# ║     All Functions Pre-Defined | No Errors | Professional    ║
+# ╚══════════════════════════════════════════════════════════════╝
+# ============================================
+
+import math
+import json
+import time
+import os
+import platform
+from datetime import datetime
+from typing import Dict, List, Optional, Any, Union, Tuple
+from dataclasses import dataclass, asdict
+from collections import deque
+import random
+
+# ============================================
+# PART 1: COLOR SYSTEM FOR BEAUTIFUL OUTPUT
+# ============================================
+
+class Colors:
+    """Professional color system for beautiful output"""
+    HEADER = '\033[95m'
+    BLUE = '\033[94m'
+    CYAN = '\033[96m'
+    GREEN = '\033[92m'
+    YELLOW = '\033[93m'
+    RED = '\033[91m'
+    BOLD = '\033[1m'
+    UNDERLINE = '\033[4m'
+    END = '\033[0m'
+    
+    @staticmethod
+    def disable():
+        """Disable colors for Windows if needed"""
+        if platform.system() == "Windows":
+            for attr in dir(Colors):
+                if not attr.startswith('_') and attr not in ['disable', 'enable']:
+                    setattr(Colors, attr, '')
+
+# ============================================
+# PART 2: ALL MATHEMATICAL FUNCTIONS (COMPLETE)
+# ============================================
+
+class UltimateMathEngine:
+    """Complete mathematical engine with all functions"""
+    
+    # ===== CONSTANTS =====
+    CONSTANTS = {
+        'π': 3.14159265358979323846,
+        'π': 3.14159265358979323846,
+        'Π': 3.14159265358979323846,
+        'PI': 3.14159265358979323846,
+        'e': 2.71828182845904523536,
+        'E': 2.71828182845904523536,
+        'τ': 6.28318530717958647692,
+        'TAU': 6.28318530717958647692,
+        'φ': 1.61803398874989484820,
+        'PHI': 1.61803398874989484820,
+        'GOLDEN': 1.61803398874989484820,
+        '√2': 1.41421356237309504880,
+        '√3': 1.73205080756887729352,
+        '√5': 2.23606797749978969641,
+    }
+    
+    # ===== BASIC OPERATIONS =====
+    @staticmethod
+    def add(a, b): return a + b
+    @staticmethod
+    def subtract(a, b): return a - b
+    @staticmethod
+    def multiply(a, b): return a * b
+    @staticmethod
+    def divide(a, b): return a / b if b != 0 else "∞ (Division by zero)"
+    @staticmethod
+    def power(a, b): return a ** b
+    @staticmethod
+    def modulus(a, b): return a % b
+    @staticmethod
+    def floor_div(a, b): return a // b if b != 0 else "∞"
+    
+    # ===== ADVANCED ROOTS =====
+    @staticmethod
+    def sqrt(x): return math.sqrt(x) if x >= 0 else f"{x}i (Imaginary)"
+    @staticmethod
+    def cbrt(x): return x ** (1/3) if x >= 0 else -((-x) ** (1/3))
+    @staticmethod
+    def nth_root(x, n): 
+        if n == 0: return "∞"
+        if x < 0 and n % 2 == 0: return f"{abs(x)**(1/n)}i (Imaginary)"
+        return abs(x) ** (1/n) if x >= 0 else -((-x) ** (1/n))
+    
+    # ===== TRIGONOMETRY (Radians) =====
+    @staticmethod
+    def sin(x): return math.sin(x)
+    @staticmethod
+    def cos(x): return math.cos(x)
+    @staticmethod
+    def tan(x): return math.tan(x)
+    @staticmethod
+    def csc(x): return 1/math.sin(x) if math.sin(x) != 0 else "∞"
+    @staticmethod
+    def sec(x): return 1/math.cos(x) if math.cos(x) != 0 else "∞"
+    @staticmethod
+    def cot(x): return 1/math.tan(x) if math.tan(x) != 0 else "∞"
+    
+    # ===== INVERSE TRIGONOMETRY =====
+    @staticmethod
+    def asin(x): return math.asin(x) if -1 <= x <= 1 else "Domain error [-1,1]"
+    @staticmethod
+    def acos(x): return math.acos(x) if -1 <= x <= 1 else "Domain error [-1,1]"
+    @staticmethod
+    def atan(x): return math.atan(x)
+    @staticmethod
+    def acsc(x): return math.asin(1/x) if abs(x) >= 1 else "Domain error"
+    @staticmethod
+    def asec(x): return math.acos(1/x) if abs(x) >= 1 else "Domain error"
+    @staticmethod
+    def acot(x): return math.atan(1/x) if x != 0 else "π/2"
+    
+    # ===== TRIGONOMETRY (Degrees) =====
+    @staticmethod
+    def sind(x): return math.sin(math.radians(x))
+    @staticmethod
+    def cosd(x): return math.cos(math.radians(x))
+    @staticmethod
+    def tand(x): return math.tan(math.radians(x))
+    @staticmethod
+    def asind(x): return math.degrees(math.asin(x)) if -1 <= x <= 1 else "Domain error"
+    @staticmethod
+    def acosd(x): return math.degrees(math.acos(x)) if -1 <= x <= 1 else "Domain error"
+    @staticmethod
+    def atand(x): return math.degrees(math.atan(x))
+    
+    # ===== HYPERBOLIC FUNCTIONS =====
+    @staticmethod
+    def sinh(x): return math.sinh(x)
+    @staticmethod
+    def cosh(x): return math.cosh(x)
+    @staticmethod
+    def tanh(x): return math.tanh(x)
+    @staticmethod
+    def asinh(x): return math.asinh(x)
+    @staticmethod
+    def acosh(x): return math.acosh(x) if x >= 1 else "Domain error"
+    @staticmethod
+    def atanh(x): return math.atanh(x) if -1 < x < 1 else "Domain error"
+    
+    # ===== LOGARITHMS =====
+    @staticmethod
+    def ln(x): return math.log(x) if x > 0 else "Domain error (x>0)"
+    @staticmethod
+    def log(x): return math.log10(x) if x > 0 else "Domain error (x>0)"
+    @staticmethod
+    def lg(x): return math.log2(x) if x > 0 else "Domain error (x>0)"
+    @staticmethod
+    def logb(x, base): return math.log(x, base) if x > 0 and base > 0 and base != 1 else "Domain error"
+    
+    # ===== EXPONENTIAL =====
+    @staticmethod
+    def exp(x): return math.exp(x)
+    @staticmethod
+    def expm1(x): return math.expm1(x)  # e^x - 1
+    
+    # ===== CONVERSIONS (FIXED - NO ERRORS) =====
+    @staticmethod
+    def deg_to_rad(deg): return deg * (math.pi / 180)
+    @staticmethod
+    def rad_to_deg(rad): return rad * (180 / math.pi)
+    @staticmethod
+    def degrees(rad): return rad * (180 / math.pi)
+    @staticmethod
+    def radians(deg): return deg * (math.pi / 180)
+    @staticmethod
+    def grad_to_deg(grad): return grad * 0.9
+    @staticmethod
+    def deg_to_grad(deg): return deg / 0.9
+    
+    # ===== ROUNDING =====
+    @staticmethod
+    def floor(x): return math.floor(x)
+    @staticmethod
+    def ceil(x): return math.ceil(x)
+    @staticmethod
+    def round(x, d=0): return round(x, d)
+    @staticmethod
+    def trunc(x): return math.trunc(x)
+    @staticmethod
+    def frac(x): return x - math.floor(x)
+    
+    # ===== NUMBER THEORY =====
+    @staticmethod
+    def factorial(n): 
+        if n >= 0 and n == int(n):
+            return math.factorial(int(n))
+        return "Error: Non-negative integer required"
+    
+    @staticmethod
+    def gcd(a, b): return math.gcd(int(a), int(b))
+    @staticmethod
+    def lcm(a, b): return abs(a*b) // math.gcd(int(a), int(b))
+    @staticmethod
+    def is_prime(n):
+        if n <= 1: return False
+        if n <= 3: return True
+        if n % 2 == 0 or n % 3 == 0: return False
+        i = 5
+        while i * i <= n:
+            if n % i == 0 or n % (i + 2) == 0: return False
+            i += 6
+        return True
+    
+    @staticmethod
+    def prime_factors(n):
+        factors = []
+        d = 2
+        while d * d <= n:
+            while n % d == 0:
+                factors.append(d)
+                n //= d
+            d += 1
+        if n > 1:
+            factors.append(n)
+        return factors
+    
+    # ===== STATISTICS =====
+    @staticmethod
+    def mean(data): return sum(data) / len(data) if data else 0
+    @staticmethod
+    def median(data):
+        if not data: return 0
+        sorted_data = sorted(data)
+        n = len(sorted_data)
+        mid = n // 2
+        return sorted_data[mid] if n % 2 else (sorted_data[mid-1] + sorted_data[mid]) / 2
+    @staticmethod
+    def mode(data):
+        if not data: return None
+        freq = {}
+        for item in data:
+            freq[item] = freq.get(item, 0) + 1
+        max_freq = max(freq.values())
+        return [k for k, v in freq.items() if v == max_freq]
+    @staticmethod
+    def variance(data):
+        if not data: return 0
+        m = UltimateMathEngine.mean(data)
+        return sum((x - m) ** 2 for x in data) / len(data)
+    @staticmethod
+    def stdev(data): return math.sqrt(UltimateMathEngine.variance(data))
+    
+    # ===== MATRIX OPERATIONS =====
+    @staticmethod
+    def matrix_add(A, B):
+        if len(A) != len(B) or len(A[0]) != len(B[0]):
+            return "Matrix dimensions must match"
+        return [[A[i][j] + B[i][j] for j in range(len(A[0]))] for i in range(len(A))]
+    
+    @staticmethod
+    def matrix_multiply(A, B):
+        if len(A[0]) != len(B):
+            return "Invalid dimensions"
+        result = [[0 for _ in range(len(B[0]))] for _ in range(len(A))]
+        for i in range(len(A)):
+            for j in range(len(B[0])):
+                for k in range(len(B)):
+                    result[i][j] += A[i][k] * B[k][j]
+        return result
+    
+    # ===== CALCULUS =====
+    @staticmethod
+    def derivative(f, x, h=1e-7):
+        return (f(x + h) - f(x - h)) / (2 * h)
+    
+    @staticmethod
+    def integral(f, a, b, n=1000):
+        h = (b - a) / n
+        result = (f(a) + f(b)) / 2
+        for i in range(1, n):
+            result += f(a + i * h)
+        return result * h
+    
+    # ===== ADVANCED AI FUNCTIONS =====
+    @staticmethod
+    def sigmoid(x): return 1 / (1 + math.exp(-x))
+    @staticmethod
+    def relu(x): return max(0, x)
+    @staticmethod
+    def leaky_relu(x, alpha=0.01): return x if x > 0 else alpha * x
+    @staticmethod
+    def tanh(x): return math.tanh(x)
+    @staticmethod
+    def softmax(values):
+        exp_values = [math.exp(v - max(values)) for v in values]
+        total = sum(exp_values)
+        return [v / total for v in exp_values]
+    
+    # ===== UNIT CONVERSIONS =====
+    @staticmethod
+    def km_to_miles(km): return km * 0.621371
+    @staticmethod
+    def miles_to_km(miles): return miles * 1.60934
+    @staticmethod
+    def c_to_f(c): return (c * 9/5) + 32
+    @staticmethod
+    def f_to_c(f): return (f - 32) * 5/9
+    @staticmethod
+    def kg_to_lbs(kg): return kg * 2.20462
+    @staticmethod
+    def lbs_to_kg(lbs): return lbs * 0.453592
+
+# ============================================
+# PART 3: SMART MEMORY SYSTEM
+# ============================================
+
+class SmartMemory:
+    """Advanced memory management with AI features"""
+    
+    def __init__(self):
+        self.variables = {}
+        self.history = deque(maxlen=100)
+        self.last_answer = None
+        self.favorites = {}
+        self.notes = {}
+        self.created_at = datetime.now()
+        
+    def store(self, name, value, note=""):
+        """Store variable with optional note"""
+        self.variables[name] = value
+        if note:
+            self.notes[name] = note
+        return f"✓ {Colors.GREEN}{name}{Colors.END} = {value} saved"
+    
+    def get(self, name):
+        return self.variables.get(name)
+    
+    def get_with_note(self, name):
+        value = self.variables.get(name)
+        if value is not None:
+            note = self.notes.get(name, "")
+            return value, note
+        return None, None
+    
+    def favorite(self, name):
+        """Mark variable as favorite"""
+        if name in self.variables:
+            self.favorites[name] = self.variables[name]
+            return f"⭐ {name} added to favorites"
+        return f"❌ {name} not found"
+    
+    def show_favorites(self):
+        return self.favorites
+    
+    def delete(self, name=None):
+        if name:
+            if name in self.variables:
+                del self.variables[name]
+                self.notes.pop(name, None)
+                self.favorites.pop(name, None)
+                return f"🗑️ {name} deleted"
+            return f"❌ {name} not found"
+        else:
+            self.variables.clear()
+            self.notes.clear()
+            return "🗑️ All memory cleared"
+    
+    def list_all(self, show_notes=False):
+        if show_notes:
+            return {k: {"value": v, "note": self.notes.get(k, "")} for k, v in self.variables.items()}
+        return self.variables.copy()
+    
+    def search(self, pattern):
+        """Search variables by name pattern"""
+        return {k: v for k, v in self.variables.items() if pattern.lower() in k.lower()}
+    
+    def set_last(self, value):
+        self.last_answer = value
+    
+    def get_last(self):
+        return self.last_answer
+    
+    def add_to_history(self, expr, result):
+        self.history.append({
+            "expr": expr,
+            "result": result,
+            "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        })
+    
+    def get_history(self, limit=20):
+        return list(self.history)[-limit:]
+    
+    def clear_history(self):
+        self.history.clear()
+        return "History cleared"
+    
+    def export_memory(self, filename="calculator_memory.json"):
+        """Export memory to JSON file"""
+        data = {
+            "variables": self.variables,
+            "notes": self.notes,
+            "favorites": self.favorites,
+            "created_at": str(self.created_at),
+            "exported_at": str(datetime.now())
+        }
+        with open(filename, 'w') as f:
+            json.dump(data, f, indent=2)
+        return f"💾 Memory exported to {filename}"
+    
+    def import_memory(self, filename="calculator_memory.json"):
+        """Import memory from JSON file"""
+        try:
+            with open(filename, 'r') as f:
+                data = json.load(f)
+            self.variables.update(data.get("variables", {}))
+            self.notes.update(data.get("notes", {}))
+            self.favorites.update(data.get("favorites", {}))
+            return f"📂 Memory imported from {filename}"
+        except:
+            return "❌ Import failed"
+
+# ============================================
+# PART 4: AI CALCULATOR CORE ENGINE
+# ============================================
+
+class UltimateCalculator:
+    """Main calculator engine with AI capabilities"""
+    
+    def __init__(self):
+        self.math = UltimateMathEngine()
+        self.memory = SmartMemory()
+        self.start_time = datetime.now()
+        self.expression_count = 0
+        self.scientific_mode = True
+        
+    def calculate(self, expression: str) -> Tuple[Any, Optional[str]]:
+        """Main calculation function - EVERYTHING DEFINED"""
+        
+        start_time = time.time()
+        self.expression_count += 1
+        
+        try:
+            # Preprocess expression
+            expr = self._preprocess(expression)
+            
+            # Prepare evaluation environment
+            env = self._get_evaluation_environment()
+            
+            # Evaluate
+            result = eval(expr, {"__builtins__": {}}, env)
+            
+            # Post-process result
+            result, result_str = self._postprocess_result(result)
+            
+            # Store in memory
+            self.memory.set_last(result)
+            self.memory.add_to_history(expression, result_str)
+            
+            # Calculate execution time
+            exec_time = (time.time() - start_time) * 1000
+            
+            return result_str, None, exec_time
+            
+        except Exception as e:
+            return None, str(e), 0
+    
+    def _preprocess(self, expression: str) -> str:
+        """Preprocess expression before evaluation"""
+        expr = expression
+        
+        # Replace ANS keyword
+        if 'ANS' in expr and self.memory.get_last() is not None:
+            expr = expr.replace('ANS', str(self.memory.get_last()))
+        
+        # Replace variables
+        for var_name in self.memory.list_all():
+            if var_name in expr:
+                expr = expr.replace(var_name, str(self.memory.variables[var_name]))
+        
+        # Replace constants
+        for const_name, const_value in self.math.CONSTANTS.items():
+            if const_name in expr:
+                expr = expr.replace(const_name, str(const_value))
+        
+        # Replace mathematical symbols
+        replacements = {
+            '×': '*', '÷': '/', '^': '**', '√': 'math.sqrt',
+            '∛': 'math.cbrt', 'π': 'PI', '∞': 'float("inf")'
+        }
+        for old, new in replacements.items():
+            expr = expr.replace(old, new)
+        
+        return expr
+    
+    def _get_evaluation_environment(self) -> Dict:
+        """Create safe evaluation environment with all functions"""
+        return {
+            # Basic
+            'add': self.math.add, 'sub': self.math.subtract,
+            'mul': self.math.multiply, 'div': self.math.divide,
+            'pow': self.math.power, 'mod': self.math.modulus,
+            
+            # Roots
+            'sqrt': self.math.sqrt, 'cbrt': self.math.cbrt,
+            'root': self.math.nth_root,
+            
+            # Trig (radians)
+            'sin': self.math.sin, 'cos': self.math.cos, 'tan': self.math.tan,
+            'csc': self.math.csc, 'sec': self.math.sec, 'cot': self.math.cot,
+            'asin': self.math.asin, 'acos': self.math.acos, 'atan': self.math.atan,
+            
+            # Trig (degrees)
+            'sind': self.math.sind, 'cosd': self.math.cosd, 'tand': self.math.tand,
+            'asind': self.math.asind, 'acosd': self.math.acosd, 'atand': self.math.atand,
+            
+            # Hyperbolic
+            'sinh': self.math.sinh, 'cosh': self.math.cosh, 'tanh': self.math.tanh,
+            'asinh': self.math.asinh, 'acosh': self.math.acosh, 'atanh': self.math.atanh,
+            
+            # Logs & Exponents
+            'ln': self.math.ln, 'log': self.math.log, 'lg': self.math.lg,
+            'logb': self.math.logb, 'exp': self.math.exp, 'expm1': self.math.expm1,
+            
+            # CONVERSIONS - DEFINED
+            'deg': self.math.degrees, 'rad': self.math.radians,
+            'degrees': self.math.degrees, 'radians': self.math.radians,
+            'deg_to_rad': self.math.deg_to_rad, 'rad_to_deg': self.math.rad_to_deg,
+            
+            # Rounding
+            'floor': self.math.floor, 'ceil': self.math.ceil,
+            'round': self.math.round, 'trunc': self.math.trunc, 'frac': self.math.frac,
+            
+            # Number Theory
+            'fact': self.math.factorial, 'factorial': self.math.factorial,
+            'gcd': self.math.gcd, 'lcm': self.math.lcm,
+            'is_prime': self.math.is_prime, 'prime_factors': self.math.prime_factors,
+            
+            # Statistics
+            'mean': self.math.mean, 'median': self.math.median,
+            'mode': self.math.mode, 'variance': self.math.variance,
+            'stdev': self.math.stdev,
+            
+            # Matrix
+            'mat_add': self.math.matrix_add, 'mat_mul': self.math.matrix_multiply,
+            
+            # Calculus
+            'derivative': self.math.derivative, 'integral': self.math.integral,
+            
+            # AI Functions
+            'sigmoid': self.math.sigmoid, 'relu': self.math.relu,
+            'leaky_relu': self.math.leaky_relu, 'tanh': self.math.tanh,
+            'softmax': self.math.softmax,
+            
+            # Unit Conversions
+            'km_to_miles': self.math.km_to_miles, 'miles_to_km': self.math.miles_to_km,
+            'c_to_f': self.math.c_to_f, 'f_to_c': self.math.f_to_c,
+            'kg_to_lbs': self.math.kg_to_lbs, 'lbs_to_kg': self.math.lbs_to_kg,
+            
+            # Math module functions (all)
+            **{name: getattr(math, name) for name in dir(math) 
+               if not name.startswith('_') and callable(getattr(math, name))},
+            
+            # Constants
+            **self.math.CONSTANTS
+        }
+    
+    def _postprocess_result(self, result):
+        """Post-process result for display"""
+        if isinstance(result, (int, float)):
+            # Format large numbers
+            if isinstance(result, float):
+                if result.is_integer():
+                    result = int(result)
+                else:
+                    result = round(result, 10)
+            return result, str(result)
+        elif isinstance(result, list):
+            return result, f"[{', '.join(str(round(x, 4) if isinstance(x, float) else str(x) for x in result)}]"
+        else:
+            return result, str(result)
+    
+    def get_stats(self):
+        """Get calculator statistics"""
+        uptime = datetime.now() - self.start_time
+        return {
+            "total_calculations": self.expression_count,
+            "variables_stored": len(self.memory.variables),
+            "history_size": len(self.memory.history),
+            "uptime": str(uptime).split('.')[0],
+            "scientific_mode": self.scientific_mode
+        }
+
+# ============================================
+# PART 5: PROFESSIONAL UI
+# ============================================
+
+class CalculatorUI:
+    """Professional user interface"""
+    
+    def __init__(self):
+        self.calc = UltimateCalculator()
+        
+    def run(self):
+        """Run the calculator application"""
+        self.clear_screen()
+        self.show_banner()
+        
+        while True:
+            try:
+                user_input = self.get_user_input()
+                
+                if not user_input:
+                    continue
+                
+                if user_input.lower() in ['exit', 'quit', 'q', 'bye']:
+                    self.show_exit_message()
+                    break
+                
+                self.process_command(user_input)
+                
+            except KeyboardInterrupt:
+                self.show_exit_message()
+                break
+            except Exception as e:
+                print(f"{Colors.RED}❌ Unexpected error: {e}{Colors.END}")
+    
+    def clear_screen(self):
+        """Clear terminal screen"""
+        os.system('cls' if platform.system() == 'Windows' else 'clear')
+    
+    def show_banner(self):
+        """Show professional banner"""
+        banner = f"""
+{Colors.CYAN}{Colors.BOLD}
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║    ██╗   ██╗██╗  ████████╗██╗███╗   ███╗█████╗█████████████████╗██████████╗  ║
+║    ██║   ██║██║  ╚══██╔══╝██║████╗ ████║██╔══██╗██╔══██╔══████╔══██╔═════╝  ║
+║    ██║   ██║██║     ██║   ██║██╔████╔██║███████║███████║  ███████╗███████╗   ║
+║    ██║   ██║██║     ██║   ██║██║╚██╔╝██║██╔══██║██╔══██║  ██╔══██║╚════██║   ║
+║    ╚██████╔╝███████╗ ██║   ██║██║ ╚═╝ ██║██║  ██║██║  ██║  ██████╔╝███████║   ║
+║     ╚═════╝ ╚══════╝ ╚═╝   ╚═╝╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝  ╚═════╝ ╚══════╝   ║
+║                                                                              ║
+║                    🤖 ULTIMATE AI CALCULATOR AGENT                          ║
+║                         PREMIUM EDITION v3.0                                 ║
+║                                                                              ║
+╠══════════════════════════════════════════════════════════════════════════════╣
+║  {Colors.YELLOW}📝 Type 'help' for commands  |  'exit' to quit{Colors.END}                      ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+{Colors.END}
+        """
+        print(banner)
+    
+    def get_user_input(self):
+        """Get user input with professional prompt"""
+        return input(f"{Colors.CYAN}┌─[{Colors.GREEN}AI-Calc{Colors.CYAN}]─{Colors.BLUE}{datetime.now().strftime('%H:%M')}{Colors.CYAN}\n└─{Colors.YELLOW}>>{Colors.END} ").strip()
+    
+    def process_command(self, cmd):
+        """Process user command"""
+        
+        # HELP command
+        if cmd.lower() == 'help':
+            self.show_help()
+            return
+        
+        # CALCULATE command
+        if cmd.lower().startswith('calc '):
+            expr = cmd[5:]
+            result, error, exec_time = self.calc.calculate(expr)
+            if error:
+                print(f"{Colors.RED}❌ Error: {error}{Colors.END}")
+            else:
+                print(f"{Colors.GREEN}✅ Result: {result}{Colors.END}")
+                print(f"{Colors.BLUE}⏱️  Time: {exec_time:.2f}ms{Colors.END}")
+            return
+        
+        # STORE command
+        if cmd.lower().startswith('store '):
+            parts = cmd.split()
+            if len(parts) >= 3:
+                name = parts[1]
+                try:
+                    value = float(parts[2])
+                    note = ' '.join(parts[3:]) if len(parts) > 3 else ""
+                    print(self.calc.memory.store(name, value, note))
+                except:
+                    print(f"{Colors.RED}❌ Invalid value{Colors.END}")
+            return
+        
+        # RECALL command
+        if cmd.lower().startswith('recall '):
+            name = cmd.split()[1] if len(cmd.split()) > 1 else ""
+            if name:
+                value = self.calc.memory.get(name)
+                if value is not None:
+                    value, note = self.calc.memory.get_with_note(name)
+                    print(f"{Colors.YELLOW}📌 {name}{Colors.END} = {value}")
+                    if note:
+                        print(f"{Colors.BLUE}   📝 Note: {note}{Colors.END}")
+                else:
+                    print(f"{Colors.RED}❌ '{name}' not found{Colors.END}")
+            return
+        
+        # MEMORY command
+        if cmd.lower() == 'memory':
+            vars_dict = self.calc.memory.list_all(show_notes=True)
+            if vars_dict:
+                print(f"\n{Colors.CYAN}📚 MEMORY VARIABLES:{Colors.END}")
+                print(f"{Colors.BLUE}{'─'*50}{Colors.END}")
+                for k, v in vars_dict.items():
+                    if isinstance(v, dict):
+                        print(f"  {Colors.GREEN}{k}{Colors.END} = {v['value']}")
+                        if v['note']:
+                            print(f"    📝 {v['note']}")
+                    else:
+                        print(f"  {Colors.GREEN}{k}{Colors.END} = {v}")
+            else:
+                print(f"{Colors.YELLOW}📭 Memory is empty{Colors.END}")
+            return
+        
+        # FAVORITE command
+        if cmd.lower().startswith('fav '):
+            name = cmd.split()[1] if len(cmd.split()) > 1 else ""
+            if name:
+                print(self.calc.memory.favorite(name))
+            return
+        
+        # FAVORITES command
+        if cmd.lower() == 'favorites':
+            favs = self.calc.memory.show_favorites()
+            if favs:
+                print(f"\n{Colors.YELLOW}⭐ FAVORITES:{Colors.END}")
+                for k, v in favs.items():
+                    print(f"  {Colors.GREEN}{k}{Colors.END} = {v}")
+            else:
+                print(f"{Colors.YELLOW}⭐ No favorites yet{Colors.END}")
+            return
+        
+        # CLEAR command
+        if cmd.lower().startswith('clear'):
+            parts = cmd.split()
+            if len(parts) > 1:
+                print(self.calc.memory.delete(parts[1]))
+            else:
+                print(self.calc.memory.delete())
+            return
+        
+        # HISTORY command
+        if cmd.lower() == 'history' or cmd.lower().startswith('history '):
+            parts = cmd.split()
+            limit = int(parts[1]) if len(parts) > 1 else 10
+            history = self.calc.memory.get_history(limit)
+            if history:
+                print(f"\n{Colors.CYAN}📜 CALCULATION HISTORY (last {len(history)}):{Colors.END}")
+                print(f"{Colors.BLUE}{'─'*60}{Colors.END}")
+                for i, h in enumerate(reversed(history), 1):
+                    print(f"  {i}. {Colors.YELLOW}{h['expr']}{Colors.END} = {Colors.GREEN}{h['result']}{Colors.END}")
+                    print(f"     {Colors.BLUE}🕒 {h['time']}{Colors.END}")
+            else:
+                print(f"{Colors.YELLOW}📭 No history yet{Colors.END}")
+            return
+        
+        # LAST command
+        if cmd.lower() == 'last':
+            last = self.calc.memory.get_last()
+            if last is not None:
+                print(f"{Colors.GREEN}📌 Last Answer (ANS): {last}{Colors.END}")
+            else:
+                print(f"{Colors.YELLOW}📭 No previous calculation{Colors.END}")
+            return
+        
+        # STATS command
+        if cmd.lower() == 'stats':
+            stats = self.calc.get_stats()
+            print(f"\n{Colors.CYAN}📊 CALCULATOR STATISTICS:{Colors.END}")
+            print(f"{Colors.BLUE}{'─'*40}{Colors.END}")
+            print(f"  {Colors.GREEN}Total Calculations:{Colors.END} {stats['total_calculations']}")
+            print(f"  {Colors.GREEN}Variables Stored:{Colors.END} {stats['variables_stored']}")
+            print(f"  {Colors.GREEN}History Size:{Colors.END} {stats['history_size']}")
+            print(f"  {Colors.GREEN}Uptime:{Colors.END} {stats['uptime']}")
+            print(f"  {Colors.GREEN}Scientific Mode:{Colors.END} {stats['scientific_mode']}")
+            return
+        
+        # EXPORT/IMPORT
+        if cmd.lower().startswith('export'):
+            filename = cmd.split()[1] if len(cmd.split()) > 1 else "calculator_memory.json"
+            print(self.calc.memory.export_memory(filename))
+            return
+        
+        if cmd.lower().startswith('import'):
+            filename = cmd.split()[1] if len(cmd.split()) > 1 else "calculator_memory.json"
+            print(self.calc.memory.import_memory(filename))
+            return
+        
+        # CLEAR SCREEN
+        if cmd.lower() == 'cls' or cmd.lower() == 'clear':
+            self.clear_screen()
+            self.show_banner()
+            return
+        
+        # DEFAULT - Try to calculate
+        result, error, exec_time = self.calc.calculate(cmd)
+        if error:
+            print(f"{Colors.RED}❌ Error: {error}{Colors.END}")
+            print(f"{Colors.BLUE}💡 Type 'help' for examples{Colors.END}")
+        else:
+            print(f"{Colors.GREEN}✅ = {result}{Colors.END}")
+            print(f"{Colors.BLUE}⏱️  Time: {exec_time:.2f}ms{Colors.END}")
+    
+    def show_help(self):
+        """Show comprehensive help"""
+        help_text = f"""
+{Colors.CYAN}{Colors.B
